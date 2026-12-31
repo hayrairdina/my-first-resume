@@ -1,0 +1,250 @@
+
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+}
+
+/* Card 1 */
+
+.card-one {
+    background-color: lightblue;
+}
+
+/* Card 2 */
+
+.card-two {
+    background-color: lightpink;
+}
+
+/* Card 3 */
+
+.card-three {
+    background-color: lightyellow;
+}
+
+/* Image */
+
+.card-img-top {
+    height: 200px;
+    object-fit: cover;
+}
+
+/* Card Design */
+
+.card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+body.home-page {
+    background:
+        linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+        url("gambar.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+.moving-text {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 15px 0;
+}
+
+.moving-text h2 {
+    display: inline-block;
+    color: white;
+    font-weight: bold;
+    animation: moveText 10s linear infinite;
+}
+
+/* Text Movement */
+
+@keyframes moveText {
+    0% {
+        transform: translateX(100vw);
+    }
+
+    100% {
+        transform: translateX(-100%);
+    }
+}
+img {
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+/* Personal Information */
+
+.card {
+    border-radius: 15px;
+    background-color: thistle;
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    background-color: white;
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    color: #a64d79;
+}
+
+
+
+.skill-box {
+    max-width: 550px;
+    background-color: #F3E8FF;
+    border-radius: 20px;
+}
+
+.skill-box h3 {
+    color: #8054A8;
+    font-weight: bold;
+}
+
+.skill-box strong {
+    color: #684080;
+}
+
+.skill-level {
+    background-color: #DCC5F2;
+    color: #684080;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.progress {
+    height: 15px;
+    background-color: #E2D4EF;
+    border-radius: 20px;
+    margin-top: 8px;
+}
+
+.progress-bar {
+    background-color: #A875CF;
+    border-radius: 20px;
+    font-size: 10px;
+    color: white;
+}
+
+.progress-bar:hover {
+    background-color: #8054A8;
+
+.game-container {
+    max-width: 1000px;
+    margin: auto;
+    border: 3px solid #CDB4DB;
+    border-radius: 15px;
+    overflow: hidden;
+    background-color: #F3E8FF;
+}
+
+.game-container iframe {
+    display: block;
+    border: none;
+}
+
+.game-card {
+    background-color: #F3E8FF;
+    padding: 35px;
+    border-radius: 20px;
+    max-width: 850px;
+    margin: auto;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.game-card h1 {
+    color: #7B2CBF;
+    font-weight: bold;
+}
+
+.game-description {
+    color: #555;
+    margin-bottom: 25px;
+}
+.game-card {
+    background-color: #F3E8FF;
+    border: 2px solid #CDB4DB;
+    border-radius: 20px;
+    padding: 30px 20px;
+    height: 100%;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.10);
+    transition: 0.3s;
+}
+
+.game-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+}
+
+.game-card h2 {
+    color: #7B2CBF;
+    font-weight: bold;
+}
+
+.game-card p {
+    color: #555;
+}
+
+.game-icon {
+    font-size: 60px;
+    margin-bottom: 15px;
+}
+
+.play-button {
+    background-color: #9D4EDD;
+    color: white;
+    border-radius: 25px;
+    padding: 10px 30px;
+    font-weight: bold;
+}
+
+.play-button:hover {
+    background-color: #7B2CBF;
+    color: white;
+}
+
+body {
+    background: linear-gradient(
+        135deg,
+        #E6D6FF,
+        #D8B4FE,
+        #C4B5FD
+    );
+    min-height: 100vh;
+}
+
+.form-control {
+    background-color: #FFFFFF;
+    border: 1px solid #C4B5FD;
+    border-radius: 10px;
+}
+
+
+h1, h3 {
+    color: #5B21B6;
+}
+
+.btn-primary {
+    background-color: #7C3AED;
+    border-color: #7C3AED;
+}
+
+.btn-success {
+    background-color: #198754;
+}
+
+

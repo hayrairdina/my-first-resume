@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fruit Catcher Game</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 15px;
+    background: linear-gradient(135deg,#F8EFFF,#E6E6FA,#FCE4EC);
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+.game-box {
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px #ccc;
+}
+
+h1 {
+    color: #7B2CBF;
+}
+
+.score-board {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.score-box {
+    flex: 1;
+    background: #F3E8FF;
+    padding: 10px 3px;
+    border-radius: 12px;
+    color: #7B2CBF;
+}
+
+.score-box h4 {
+    margin: 5px;
+    font-size: 22px;
+}
+
+#gameArea {
+    height: 400px;
+    position: relative;
+    overflow: hidden;
+    background: #F3E8FF;
+    border: 3px solid #CDB4DB;
+    border-radius: 15px;
+    touch-action: none;
+}
+
+.item {
+    position: absolute;
+    top: 0;
+    font-size: 32px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+}
+
+#basket {
+    position: absolute;
+    bottom: 5px;
+    left: 45%;
+    font-size: 42px;
+    pointer-events: none;
+}
+
+.play-button {
+    background: #9D4EDD;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.play-button:hover {
+    background: #7B2CBF;
+}
+
+#message {
+    color: #7B2CBF;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="game-box">
+
+    <h1>🍎 Fruit Catcher 🍌</h1>
+    <p>Catch fruits and avoid bombs!</p>
+
+    <div class="score-board">
+
+        <div class="score-box">
+            <h6>⭐ Score</h6>
+            <h4 id="score">0</h4>
+        </div>
+
+        <div class="score-box">
+            <h6>🏆 High Score</h6>
+            <h4 id="highScore">0</h4>
+        </div>
+
+        <div class="score-box">
+            <h6>⏱️ Time</h6>
+            <h4><span id="time">30</span>s</h4>
+        </div>
+
+    </div>
+
+    <div id="gameArea">
+        <div id="basket">🧺</div>
+    </div>
+
+    <button class="play-button mt-3"
+            id="startBtn"
+            onclick="startGame()">
+        Start Game
+    </button>
+
+    <p id="message">Good luck! Catch the fruits!</p>
+
+</div>
+
+<script>
+
+let score = 0;
+let time = 30;
+let running = false;
+let spawnTimer;
+let clockTimer;
+let fallTimer;
+
+let highScore =
+Number(localStorage.getItem("fruitHighScore")) || 0;
+
+const area = document.getElementById("gameArea");
+const basket = document.getElementById("basket");
+
+document.getElementById("highScore").textContent = highScore;
+
+function startGame() {
+
+    clearInterval(spawnTimer);
+    clearInterval(clockTimer);
+    clearInterval(fallTimer);
+
+    document.querySelectorAll(".item").forEach(item => {
+        item.remove();
+    });
+
+    score = 0;
+    time = 30;
+    running = true;
+
+    document.getElementById("score").textContent = score;
+    document.getElementById("time").textContent = time;
+    document.getElementById("message").textContent =
+        "Catch the fruits!";
+
+    document.getElementById("startBtn").textContent =
+        "Restart Game";
+
+    spawnTimer = setInterval(createItem, 700);
+    fallTimer = setInterval(moveItems, 40);
+
+    clockTimer = setInterval(function() {
+
+        time--;
+
+        document.getElementById("time").textContent = time;
+
+        if (time <= 0) {
+            endGame();
+        }
+
+    }, 1000);
+}
+
+function createItem() {
+
+    if (!running) return;
+
+    const item = document.createElement("button");
+
+    item.className = "item";
+
+    const isBomb = Math.random() < 0.25;
+
+    const fruits = ["🍎","🍌","🍊","🍇","🍓"];
+
+    item.textContent = isBomb ? "💣" :
+        fruits[Math.floor(Math.random() * fruits.length)];
+
+    item.dataset.bomb = isBomb ? "yes" : "no";
+    item.dataset.y = "0";
+
+    item.style.left = Math.random() * 85 + "%";
+
+    item.addEventListener("click", function() {
+        catchItem(item);
+    });
+
+    area.appendChild(item);
+}
+
+function moveItems() {
+
+    document.querySelectorAll(".item").forEach(item => {
+
+        let y = Number(item.dataset.y) + 3;
+
+        item.dataset.y = y;
+        item.style.top = y + "px";
+
+        if (y > 360) {
+            item.remove();
+        }
+
+    });
+}
+
+function catchItem(item) {
+
+    if (!running) return;
+
+    if (item.dataset.bomb === "yes") {
+
+        score = Math.max(0, score - 5);
+
+        document.getElementById("message").textContent =
+            "Oops! -5 points!";
+
+    } else {
+
+        score += 10;
+
+        document.getElementById("message").textContent =
+            "Great catch! +10 points!";
+
+    }
+
+    document.getElementById("score").textContent = score;
+
+    item.remove();
+}
+
+function endGame() {
+
+    running = false;
+
+    clearInterval(spawnTimer);
+    clearInterval(clockTimer);
+    clearInterval(fallTimer);
+
+    if (score > highScore) {
+
+        highScore = score;
+
+        localStorage.setItem("fruitHighScore", highScore);
+
+        document.getElementById("highScore").textContent =
+            highScore;
+    }
+
+    document.getElementById("message").textContent =
+        "🎉 Game Over! Your Score: " + score;
+
+    document.getElementById("startBtn").textContent =
+        "Play Again";
+}
+
+// Move basket using mouse
+area.addEventListener("mousemove", function(event) {
+
+    if (!running) return;
+
+    const rect = area.getBoundingClientRect();
+
+    let position =
+        ((event.clientX - rect.left) / rect.width) * 100;
+
+    position = Math.max(0, Math.min(90, position - 5));
+
+    basket.style.left = position + "%";
+});
+
+// Move basket using touch
+area.addEventListener("touchmove", function(event) {
+
+    if (!running) return;
+
+    event.preventDefault();
+
+    const rect = area.getBoundingClientRect();
+
+    let position =
+        ((event.touches[0].clientX - rect.left) / rect.width) * 100;
+
+    position = Math.max(0, Math.min(90, position - 5));
+
+    basket.style.left = position + "%";
+
+}, { passive: false });
+
+</script>
+
+</body>
+</html>
